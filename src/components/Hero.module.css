@@ -1,0 +1,107 @@
+.hero {
+  min-height: 100vh;
+  background:
+    linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0.15)),  /* overlay escuro */
+    url('/hero.png') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.objects {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.obj {
+  position: absolute;
+  opacity: 0.7;
+}
+
+.obj1 { top: 8%; left: 6%; }
+.obj2 { top: 12%; right: 8%; }
+.obj3 { bottom: 18%; left: 10%; }
+.obj4 { bottom: 10%; right: 6%; }
+.obj5 { top: 50%; left: 3%; transform: translateY(-50%); }
+
+.content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.tag {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(0.75rem, 1.2vw, 1rem);
+  font-weight: 300;
+  color: var(--text-mid);
+  letter-spacing: 0.12em;
+  text-transform: lowercase;
+  margin-bottom: -40px;
+  margin-left: 150px; /* Empurra a tag para a direita (ajuste o valor como quiser) */
+}
+
+.title {
+  display: flex;
+  align-items: baseline;
+  line-height: 1;
+  gap: 0;
+  color: var(--blue);
+  margin-left: -150px; /* Ajuste esse valor (ex: -10px, -40px) até o ponto desejado */
+}
+
+.script {
+  font-family: 'Aston Script', cursive;
+  font-style: italic;
+  font-size: clamp(6rem, 14vw, 12rem);
+  font-weight: 400;
+  line-height: 0.85;
+  color: var(--blue);
+  display: inline-block;
+  transform: translateY(0.08em);
+}
+
+.sans {
+  font-family: 'Bestigia', serif;
+  font-size: clamp(3.5rem, 9vw, 7.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--blue);
+}
+
+.subtitle {
+  font-family: 'Poppins', serif;
+  font-size: clamp(1.25rem, 2.5vw, 2rem);
+  font-weight: 600;
+  color: var(--green-dark);
+  letter-spacing: 0.04em;
+  margin-top: 4px;
+}
+
+.cta {
+  margin-top: px;
+  display: inline-block;
+  padding: 14px 40px;
+  background: var(--blue);
+  color: #fff;
+  border-radius: 100px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.cta:hover { background: var(--blue-dark); }
+
+@media (max-width: 600px) {
+  .obj { opacity: 0.4; }
+  .obj1, .obj3 { display: none; }
+}
